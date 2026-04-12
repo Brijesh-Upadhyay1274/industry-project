@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  wazuh-ml-engine:
+    build: .
+    container_name: wazuh_ml_engine
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - ML_THRESHOLD=-0.5 
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: wazuh_ml_dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    command: ["streamlit", "run", "src/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    restart: unless-stopped
+
+networks:
+  default:
+    name: wazuh_ml_network
