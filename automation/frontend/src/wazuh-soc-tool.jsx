@@ -1,5 +1,30 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Globe from "react-globe.gl";
+import { 
+  ClockIcon, 
+  Cog6ToothIcon, 
+  XMarkIcon, 
+  BellIcon, 
+  BoltIcon, 
+  ChartBarIcon, 
+  ChartPieIcon, 
+  SignalIcon, 
+  ShieldExclamationIcon, 
+  StarIcon as StarSolidIcon,
+  ShieldCheckIcon,
+  CpuChipIcon,
+  TicketIcon,
+  ArrowPathIcon,
+  DocumentArrowDownIcon,
+  PresentationChartLineIcon,
+  MapIcon,
+  ClipboardDocumentListIcon,
+  CalendarDaysIcon,
+  BellAlertIcon,
+  InformationCircleIcon
+} from "@heroicons/react/24/outline";
+import { StarIcon as StarOutlineIcon } from "@heroicons/react/24/outline";
+import { StarIcon as StarFilledIcon } from "@heroicons/react/24/solid";
 
 const RULE_DESCRIPTIONS = {
   5710: "SSH Authentication Failed",
@@ -1093,23 +1118,65 @@ export default function WazuhSOC() {
 
         <nav style={{ ...styles.sidebarNav, gap: 4 }}>
           {[
-            ["dashboard", "Dashboard"],
-            ["global", "Global Command"],
-            ["alerts", "Alerts"],
-            ["agents", "Agents"],
-            ["reports", "Reports"],
-            ["custom", "Custom Workspace"],
-            ["ml", "ML Anomaly"],
-            ["tickets", "Tickets"],
-            ["intel", "Threat Intel"]
-          ].map(([id, label]) => (
+            {
+              id: "dashboard",
+              label: "Dashboard",
+              icon: <ChartBarIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "global",
+              label: "Global Command",
+              icon: <MapIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "alerts",
+              label: "Alerts",
+              icon: <BellIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "agents",
+              label: "Agents",
+              icon: <SignalIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "reports",
+              label: "Reports",
+              icon: <DocumentArrowDownIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "custom",
+              label: "Custom Workspace",
+              icon: <StarOutlineIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "ml",
+              label: "ML Anomaly",
+              icon: <CpuChipIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "tickets",
+              label: "Tickets",
+              icon: <TicketIcon style={{ width: 14, height: 14 }} />
+            },
+            {
+              id: "intel",
+              label: "Threat Intel",
+              icon: <ShieldCheckIcon style={{ width: 14, height: 14 }} />
+            }
+          ].map((item) => (
             <button 
-              key={id} 
+              key={item.id} 
               className="sidebar-btn"
-              style={styles.sidebarBtn(activeTab === id)} 
-              onClick={() => setActiveTab(id)}
+              style={{
+                ...styles.sidebarBtn(activeTab === item.id),
+                display: "flex",
+                alignItems: "center",
+                gap: 12
+              }} 
+              onClick={() => setActiveTab(item.id)}
             >
-              {label}
+              {item.icon}
+              <span>{item.label}</span>
             </button>
           ))}
         </nav>
@@ -1136,8 +1203,9 @@ export default function WazuhSOC() {
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                 <div style={{ ...styles.timeBadge, position: "relative" }} onClick={() => setIsIslandExpanded(true)}>
                   {timeRange !== "all" && <div style={{ position: "absolute", top: -2, right: -2, width: 8, height: 8, borderRadius: "50%", background: "#ff2d55", boxShadow: "0 0 10px #ff2d55", animation: "pulse 1.5s infinite" }} />}
-                  🕒 {timeRange === "all" ? "LIVE REAL-TIME" : `LAST ${timeRange.toUpperCase()}`}
-                  <span style={{ opacity: 0.5 }}>▼</span>
+                  <ClockIcon style={{ width: 14, height: 14, color: "#00d9ff" }} />
+                  {timeRange === "all" ? "LIVE REAL-TIME" : `LAST ${timeRange.toUpperCase()}`}
+                  <span style={{ opacity: 0.5, fontSize: 8 }}>▼</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                   <div style={{ width: 8, height: 8, borderRadius: "50%", background: backendHealth ? "#30d158" : "#ff453a", boxShadow: backendHealth ? "0 0 10px #30d158" : "0 0 10px #ff453a" }} />
@@ -1154,14 +1222,18 @@ export default function WazuhSOC() {
                 <button style={{ ...styles.pdfBtn, padding: "6px 16px", fontSize: 9 }} onClick={() => generatePDFReport(filteredAlerts, agentsList)}>
                   DOWNLOAD REPORT
                 </button>
-                <button onClick={() => setShowConfig(true)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 18 }}>⚙</button>
+                <button onClick={() => setShowConfig(true)} style={{ background: "transparent", border: "none", color: "#8892a4", display: "flex", alignItems: "center", cursor: "pointer" }}>
+                  <Cog6ToothIcon style={{ width: 18, height: 18 }} />
+                </button>
               </div>
             </>
           ) : (
             <div style={{ width: "100%" }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "#fff" }}>Time Intelligence Selection</div>
-                <button onClick={() => setIsIslandExpanded(false)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 18 }}>✕</button>
+                <button onClick={() => setIsIslandExpanded(false)} style={{ background: "transparent", border: "none", color: "#8892a4", display: "flex", alignItems: "center", cursor: "pointer" }}>
+                  <XMarkIcon style={{ width: 20, height: 20 }} />
+                </button>
               </div>
               
               <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: 32 }}>
@@ -1198,8 +1270,10 @@ export default function WazuhSOC() {
                         {customRange.start && (
                           <button 
                             onClick={() => setCustomRange(p => ({ ...p, start: "" }))}
-                            style={{ position: "absolute", bottom: 8, right: 10, background: "transparent", border: "none", color: "#8892a4", cursor: "pointer" }}
-                          >✕</button>
+                            style={{ position: "absolute", bottom: 8, right: 10, background: "transparent", border: "none", color: "#8892a4", cursor: "pointer", display: "flex", alignItems: "center" }}
+                          >
+                            <XMarkIcon style={{ width: 14, height: 14 }} />
+                          </button>
                         )}
                       </div>
                       <div style={{ position: "relative" }}>
@@ -1213,8 +1287,10 @@ export default function WazuhSOC() {
                         {customRange.end && (
                           <button 
                             onClick={() => setCustomRange(p => ({ ...p, end: "" }))}
-                            style={{ position: "absolute", bottom: 8, right: 10, background: "transparent", border: "none", color: "#8892a4", cursor: "pointer" }}
-                          >✕</button>
+                            style={{ position: "absolute", bottom: 8, right: 10, background: "transparent", border: "none", color: "#8892a4", cursor: "pointer", display: "flex", alignItems: "center" }}
+                          >
+                            <XMarkIcon style={{ width: 14, height: 14 }} />
+                          </button>
                         )}
                       </div>
                       <button 
@@ -1230,7 +1306,7 @@ export default function WazuhSOC() {
                 {timeRange !== "custom" && (
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", border: "1px dashed rgba(255,255,255,0.05)", borderRadius: 16 }}>
                     <div style={{ textAlign: "center", padding: 20 }}>
-                      <div style={{ fontSize: 24, marginBottom: 8, opacity: 0.3 }}>🕒</div>
+                      <ClockIcon style={{ width: 24, height: 24, margin: "0 auto 8px", opacity: 0.3 }} />
                       <div style={{ fontSize: 11, color: "#4a5568" }}>Select a preset or pick custom for granular analysis</div>
                     </div>
                   </div>
@@ -1258,8 +1334,9 @@ export default function WazuhSOC() {
            const color = n.alert ? (SEV[n.alert.severity]?.color || "#ff2d55") : (n.type === "success" ? "#30d158" : "#0a84ff");
            return (
              <div key={n.id} style={styles.notif(n.alert?.severity)}>
-               <div style={{ fontSize: 10, letterSpacing: 2, color, marginBottom: 4, fontWeight: 700 }}>
-                 {n.alert ? `🔔 ${n.alert.severity.toUpperCase()} ALERT DETECTED` : `⚡ ${n.title?.toUpperCase() || "SYSTEM EVENT"}`}
+               <div style={{ fontSize: 10, letterSpacing: 2, color, marginBottom: 4, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
+                 {n.alert ? <BellIcon style={{ width: 12, height: 12 }} /> : <BoltIcon style={{ width: 12, height: 12 }} />}
+                 {n.alert ? `${n.alert.severity.toUpperCase()} ALERT DETECTED` : `${n.title?.toUpperCase() || "SYSTEM EVENT"}`}
                </div>
                <div style={{ fontSize: 12, color: "#e0e6f0", marginBottom: 2 }}>{n.alert ? n.alert.description : n.msg}</div>
                {n.alert && (
@@ -1297,7 +1374,10 @@ export default function WazuhSOC() {
 
             <div style={styles.grid3}>
               <div style={styles.card}>
-                <div style={styles.cardTitle}>📊 Alert Timeline (24h)</div>
+                <div style={styles.cardTitle}>
+                  <ChartBarIcon style={{ width: 14, height: 14, color: "#ff2d55" }} />
+                  Alert Timeline (24h)
+                </div>
                 <SparkBar data={hourlyData} color="#ff2d55" height={60} />
                 <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8, fontSize: 10, color: "#4a5568", fontFamily: "IBM Plex Mono" }}>
                   <span>24h ago</span><span>12h ago</span><span>now</span>
@@ -1305,7 +1385,10 @@ export default function WazuhSOC() {
               </div>
 
               <div style={styles.card}>
-                <div style={styles.cardTitle}>🎯 Severity Distribution</div>
+                <div style={styles.cardTitle}>
+                  <ChartPieIcon style={{ width: 14, height: 14, color: "#ff6b35" }} />
+                  Severity Distribution
+                </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                   <DonutChart data={donutData} />
                   <div style={{ flex: 1 }}>
@@ -1323,7 +1406,10 @@ export default function WazuhSOC() {
               </div>
 
               <div style={styles.card}>
-                <div style={styles.cardTitle}>📡 Agent Status</div>
+                <div style={styles.cardTitle}>
+                  <SignalIcon style={{ width: 14, height: 14, color: "#30d158" }} />
+                  Agent Status
+                </div>
                 {agentsList.length > 0 ? (
                       agentsList.map(ag => (
                         <div key={ag.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13, padding: "8px 0", borderBottom: "1px solid #1a2540" }}>
@@ -1341,7 +1427,10 @@ export default function WazuhSOC() {
 
             <div style={styles.grid2}>
               <div style={styles.card}>
-                <div style={styles.cardTitle}>🔝 Top Triggered Rules</div>
+                <div style={styles.cardTitle}>
+                  <PresentationChartLineIcon style={{ width: 14, height: 14, color: "#ffd60a" }} />
+                  Top Triggered Rules
+                </div>
                 {topRules.map(([rule, count], i) => (
                   <div key={i} style={{ display: "flex", alignItems: "center", marginBottom: 12, gap: 10 }}>
                     <span style={{ fontSize: 10, color: "#4a5568", fontFamily: "IBM Plex Mono", width: 20 }}>{i+1}</span>
@@ -1357,7 +1446,10 @@ export default function WazuhSOC() {
               </div>
 
               <div style={styles.card}>
-                <div style={styles.cardTitle}>⚡ Recent Critical & High Alerts</div>
+                <div style={styles.cardTitle}>
+                  <BoltIcon style={{ width: 14, height: 14, color: "#ff2d55" }} />
+                  Recent Critical & High Alerts
+                </div>
                 <div style={{ overflowY: "auto", maxHeight: 260 }}>
                   {filteredAlerts.filter(a => a.severity === "critical" || a.severity === "high").slice(0, 10).map(a => (
                     <div key={a.id} onClick={() => setSelectedAlert(a)} style={{ padding: "10px 0", borderBottom: "1px solid #0f1928", cursor: "pointer" }}>
@@ -1378,7 +1470,10 @@ export default function WazuhSOC() {
 
             {/* MITRE Heatmap */}
             <div style={styles.card}>
-              <div style={styles.cardTitle}>🎭 MITRE ATT&CK Coverage</div>
+              <div style={styles.cardTitle}>
+                <ShieldExclamationIcon style={{ width: 14, height: 14, color: "#ff2d55" }} />
+                MITRE ATT&CK Coverage
+              </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {["Initial Access","Execution","Persistence","Privilege Escalation","Defense Evasion","Credential Access","Discovery","Lateral Movement","Collection","Exfiltration","Impact"].map(tactic => {
                   const count = filteredAlerts.filter(a => a.mitre_tactic === tactic).length;
@@ -1588,7 +1683,7 @@ export default function WazuhSOC() {
                 onClick={refreshData}
                 disabled={isRefreshing}
               >
-                <span style={{ display: "inline-block", animation: isRefreshing ? "spin 1s linear infinite" : "none" }}>↻</span>
+                <ArrowPathIcon style={{ width: 14, height: 14, animation: isRefreshing ? "spin 1s linear infinite" : "none" }} />
                 {isRefreshing ? "Refreshing..." : "Refresh Feed"}
               </button>
             </div>
@@ -1603,8 +1698,11 @@ export default function WazuhSOC() {
                   {(filteredAlerts||[]).filter(Boolean).slice(0,500).map(a => (
                     <tr key={a.id || Math.random()} onClick={() => setSelectedAlert(a)}>
                       <td style={styles.td} onClick={(e) => { e.stopPropagation(); toggleBookmark(a.id); }}>
-                        <span style={{ cursor: "pointer", fontSize: 14, color: bookmarks.includes(a.id) ? "#ffd60a" : "#4a5568" }}>
-                          {bookmarks.includes(a.id) ? "★" : "☆"}
+                        <span style={{ cursor: "pointer", display: "flex", alignItems: "center" }}>
+                          {bookmarks.includes(a.id) ? 
+                            <StarSolidIcon style={{ width: 16, height: 16, color: "#ffd60a" }} /> : 
+                            <StarOutlineIcon style={{ width: 16, height: 16, color: "#4a5568" }} />
+                          }
                         </span>
                       </td>
                       <td style={styles.td}>{a.id}</td>
@@ -1731,11 +1829,11 @@ export default function WazuhSOC() {
                 <div style={{ fontSize: 13, color: "#8892a4" }}>Monitoring {bookmarks.length} manually selected security incidents.</div>
               </div>
               <button 
-                style={{ ...styles.pdfBtn, opacity: bookmarks.length === 0 ? 0.5 : 1 }} 
+                style={{ ...styles.pdfBtn, opacity: bookmarks.length === 0 ? 0.5 : 1, display: "flex", alignItems: "center", gap: 8 }} 
                 disabled={bookmarks.length === 0}
                 onClick={() => generatePDFReport(alerts.filter(a => bookmarks.includes(a.id)), agentsList)}
               >
-                ⬇ Export Selection PDF
+                <DocumentArrowDownIcon style={{ width: 14, height: 14 }} /> Export Selection PDF
               </button>
             </div>
 
@@ -1751,7 +1849,9 @@ export default function WazuhSOC() {
                     {alerts.filter(a => bookmarks.includes(a.id)).map(a => (
                       <tr key={a.id} onClick={() => setSelectedAlert(a)}>
                         <td style={styles.td} onClick={(e) => { e.stopPropagation(); toggleBookmark(a.id); }}>
-                          <span style={{ cursor: "pointer", fontSize: 14, color: "#ffd60a" }}>★</span>
+                          <span style={{ cursor: "pointer", display: "flex", alignItems: "center" }}>
+                            <StarSolidIcon style={{ width: 16, height: 16, color: "#ffd60a" }} />
+                          </span>
                         </td>
                         <td style={styles.td}>{a.id}</td>
                         <td style={styles.td}>{new Date(a.timestamp).toLocaleTimeString()}</td>
@@ -1768,7 +1868,7 @@ export default function WazuhSOC() {
               </div>
             ) : (
               <div style={{ textAlign: "center", padding: "60px 20px", background: "rgba(0,0,0,0.2)", borderRadius: 12, border: "1px dashed #1a2540" }}>
-                <div style={{ fontSize: 40, marginBottom: 16 }}>⭐</div>
+                <StarSolidIcon style={{ width: 40, height: 40, margin: "0 auto 16px", color: "#1a2540" }} />
                 <div style={{ fontSize: 16, color: "#fff", fontWeight: 600, marginBottom: 8 }}>Your workspace is empty</div>
                 <div style={{ fontSize: 13, color: "#8892a4" }}>Click the star icon next to any alert in the "Alerts" tab to add it here for monitoring or report generation.</div>
               </div>
@@ -1803,16 +1903,16 @@ export default function WazuhSOC() {
                           </div>
                         ))}
                       </div>
-                      <button style={{ ...styles.pdfBtn, width: "100%", marginTop: 12, fontSize: 10 }}
+                      <button style={{ ...styles.pdfBtn, width: "100%", marginTop: 12, fontSize: 10, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}
                         onClick={() => generatePDFReport(agAlerts, [ag])}>
-                        ⬇ Agent Report
+                        <DocumentArrowDownIcon style={{ width: 12, height: 12 }} /> Agent Report
                       </button>
                     </div>
                   );
                 })
               ) : (
                 <div style={{ gridColumn: "1/-1", textAlign: "center", padding: 60, background: "#111827", borderRadius: 12, border: "1px solid #1e2d45" }}>
-                  <div style={{ fontSize: 48, marginBottom: 16 }}>📡</div>
+                  <SignalIcon style={{ width: 48, height: 48, margin: "0 auto 16px", color: "#1e2d45" }} />
                   <div style={{ fontSize: 18, color: "#fff", fontWeight: 700, marginBottom: 8 }}>No Real Agents Connected</div>
                   <div style={{ fontSize: 14, color: "#8892a4" }}>
                     Waiting for data from Wazuh API at 10.70.65.155...
@@ -1828,20 +1928,23 @@ export default function WazuhSOC() {
         {activeTab === "reports" && (
           <div>
             <div style={{ ...styles.card, marginBottom: 24 }}>
-              <div style={styles.cardTitle}>📋 Automated Report Generation</div>
+              <div style={styles.cardTitle}>
+                <ClipboardDocumentListIcon style={{ width: 18, height: 18, color: "#ff2d55", marginRight: 8 }} />
+                Automated Report Generation
+              </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
                 {[
-                  { title: "Full Security Report", desc: "All alerts, agents, MITRE analysis, executive summary", icon: "🛡️", filter: filteredAlerts },
-                  { title: "Critical Alerts Only", desc: "Focus on critical and high severity incidents only", icon: "🔴", filter: filteredAlerts.filter(a=>a.severity==="critical"||a.severity==="high") },
-                  { title: "Threat Intelligence", desc: "Source IPs, attack patterns, MITRE coverage", icon: "🧠", filter: filteredAlerts },
+                  { title: "Full Security Report", desc: "All alerts, agents, MITRE analysis, executive summary", icon: <ShieldCheckIcon style={{width: 32, height: 32}} />, filter: filteredAlerts },
+                  { title: "Critical Alerts Only", desc: "Focus on critical and high severity incidents only", icon: <BoltIcon style={{width: 32, height: 32, color: "#ff2d55"}} />, filter: filteredAlerts.filter(a=>a.severity==="critical"||a.severity==="high") },
+                  { title: "Threat Intelligence", desc: "Source IPs, attack patterns, MITRE coverage", icon: <CpuChipIcon style={{width: 32, height: 32, color: "#00d9ff"}} />, filter: filteredAlerts },
                 ].map((r, i) => (
                   <div key={i} style={{ background: "#080d1a", border: "1px solid #1a2540", borderRadius: 10, padding: 20 }}>
                     <div style={{ fontSize: 32, marginBottom: 12 }}>{r.icon}</div>
                     <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 8 }}>{r.title}</div>
                     <div style={{ fontSize: 12, color: "#8892a4", marginBottom: 16, lineHeight: 1.6 }}>{r.desc}</div>
                     <div style={{ fontSize: 11, color: "#4a5568", fontFamily: "IBM Plex Mono", marginBottom: 16 }}>{r.filter.length} events included</div>
-                    <button style={{ ...styles.pdfBtn, width: "100%" }} onClick={() => generatePDFReport(r.filter, agentsList)}>
-                      Generate PDF ⬇
+                    <button style={{ ...styles.pdfBtn, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }} onClick={() => generatePDFReport(r.filter, agentsList)}>
+                      Generate PDF <DocumentArrowDownIcon style={{ width: 14, height: 14 }} />
                     </button>
                   </div>
                 ))}
@@ -1849,20 +1952,23 @@ export default function WazuhSOC() {
             </div>
 
             <div style={{ ...styles.card, marginBottom: 24 }}>
-              <div style={styles.cardTitle}>📅 Structured SIEM Reports (Backend Generated)</div>
+              <div style={styles.cardTitle}>
+                <CalendarDaysIcon style={{ width: 18, height: 18, color: "#00d9ff", marginRight: 8 }} />
+                Structured SIEM Reports (Backend Generated)
+              </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16 }}>
                 {[
-                  { title: "Weekly SIEM Report", desc: "Comprehensive analysis of security events over the last 7 days including trends and recommendations.", icon: "📊", url: `${API_BASE}/api/reports/weekly` },
-                  { title: "Monthly SIEM Report", desc: "Executive level monthly summary with incident distribution, daily trends, and strategic recommendations.", icon: "📈", url: `${API_BASE}/api/reports/monthly` },
+                  { title: "Weekly SIEM Report", desc: "Comprehensive analysis of security events over the last 7 days including trends and recommendations.", icon: <ChartBarIcon style={{width: 48, height: 48}} />, url: `${API_BASE}/api/reports/weekly` },
+                  { title: "Monthly SIEM Report", desc: "Executive level monthly summary with incident distribution, daily trends, and strategic recommendations.", icon: <PresentationChartLineIcon style={{width: 48, height: 48}} />, url: `${API_BASE}/api/reports/monthly` },
                 ].map((r, i) => (
                   <div key={i} style={{ background: "#080d1a", border: "1px solid #1a2540", borderRadius: 10, padding: 24, display: "flex", gap: 20, alignItems: "center" }}>
                     <div style={{ fontSize: 48 }}>{r.icon}</div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 16, fontWeight: 700, color: "#fff", marginBottom: 8 }}>{r.title}</div>
                       <div style={{ fontSize: 12, color: "#8892a4", marginBottom: 16, lineHeight: 1.6 }}>{r.desc}</div>
-                      <button style={{ ...styles.pdfBtn, width: "fit-content", padding: "10px 24px" }} 
+                      <button style={{ ...styles.pdfBtn, width: "fit-content", padding: "10px 24px", display: "flex", alignItems: "center", gap: 8 }} 
                         onClick={() => window.open(r.url, "_blank")}>
-                        Download PDF ⬇
+                        Download PDF <DocumentArrowDownIcon style={{ width: 14, height: 14 }} />
                       </button>
                     </div>
                   </div>
@@ -1871,7 +1977,10 @@ export default function WazuhSOC() {
             </div>
 
             <div style={styles.card}>
-              <div style={styles.cardTitle}>📊 Report Statistics</div>
+              <div style={styles.cardTitle}>
+                <ChartBarIcon style={{ width: 18, height: 18, color: "#30d158", marginRight: 8 }} />
+                Report Statistics
+              </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
                 {[
                   { label: "Total Alerts", value: filteredAlerts.length, color: "#7b96c0" },
@@ -1987,7 +2096,10 @@ export default function WazuhSOC() {
             {/* Live Anomaly Feed Table */}
             <div style={{ ...styles.card, marginTop: 24 }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-                <div style={styles.cardTitle}>🚨 Live ML Incident Feed — {mlAnomalies.length} Anomalies</div>
+                <div style={styles.cardTitle}>
+                  <BellAlertIcon style={{ width: 18, height: 18, color: "#ff2d55", marginRight: 8 }} />
+                  Live ML Incident Feed — {mlAnomalies.length} Anomalies
+                </div>
               </div>
               {mlAnomalies.length > 0 ? (
                 <div style={{ overflowX: "auto" }}>
@@ -2050,7 +2162,9 @@ export default function WazuhSOC() {
                 <span style={styles.badge(selectedAlert?.severity || "low")}>{SEV[selectedAlert?.severity || "low"]?.icon} {(selectedAlert?.severity || "low").toUpperCase()}</span>
                 <div style={{ fontSize: 18, fontWeight: 700, color: "#fff", marginTop: 8 }}>{selectedAlert?.description || "No Description"}</div>
               </div>
-              <button onClick={() => setSelectedAlert(null)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 20, cursor: "pointer" }}>✕</button>
+              <button onClick={() => setSelectedAlert(null)} style={{ background: "transparent", border: "none", color: "#8892a4", cursor: "pointer", display: "flex", alignItems: "center" }}>
+                <XMarkIcon style={{ width: 24, height: 24 }} />
+              </button>
             </div>
             {[
               ["Alert ID", selectedAlert.id],
@@ -2069,16 +2183,20 @@ export default function WazuhSOC() {
             ))}
             <div style={{ display: "flex", gap: 10, marginTop: 24, borderTop: "1px solid #1a2540", paddingTop: 20 }}>
               <button 
-                style={{ ...styles.pdfBtn, flex: 1, background: bookmarks.includes(selectedAlert.id) ? "rgba(255,214,10,0.2)" : "rgba(255,255,255,0.05)", border: `1px solid ${bookmarks.includes(selectedAlert.id) ? "#ffd60a33" : "rgba(255,255,255,0.1)"}`, color: bookmarks.includes(selectedAlert.id) ? "#ffd60a" : "#fff" }} 
+                style={{ ...styles.pdfBtn, flex: 1, background: bookmarks.includes(selectedAlert.id) ? "rgba(255,214,10,0.2)" : "rgba(255,255,255,0.05)", border: `1px solid ${bookmarks.includes(selectedAlert.id) ? "#ffd60a33" : "rgba(255,255,255,0.1)"}`, color: bookmarks.includes(selectedAlert.id) ? "#ffd60a" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }} 
                 onClick={() => toggleBookmark(selectedAlert.id)}
               >
-                {bookmarks.includes(selectedAlert.id) ? "★ Saved to Custom" : "☆ Add to Custom"}
+                {bookmarks.includes(selectedAlert.id) ? 
+                  <><StarFilledIcon style={{ width: 14, height: 14, color: "#ffd60a" }} /> Saved to Custom</> : 
+                  <><StarOutlineIcon style={{ width: 14, height: 14 }} /> Add to Custom</>
+                }
               </button>
               <button 
-                style={{ flex: 1, padding: "8px 16px", borderRadius: 8, background: "rgba(10,132,255,0.15)", color: "#0a84ff", border: "1px solid rgba(10,132,255,0.3)", cursor: "pointer", fontSize: 11, fontWeight: 700 }} 
+                style={{ flex: 1, padding: "8px 16px", borderRadius: 8, background: "rgba(10,132,255,0.15)", color: "#0a84ff", border: "1px solid rgba(10,132,255,0.3)", cursor: "pointer", fontSize: 11, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }} 
                 onClick={() => { createTicket(selectedAlert); setSelectedAlert(null); }}
               >
-                🎟️ Raise a Ticket
+                <TicketIcon style={{ width: 14, height: 14 }} />
+                Raise a Ticket
               </button>
               <button 
                 style={{ flex: 1, padding: "8px 16px", borderRadius: 8, background: "rgba(255,255,255,0.02)", border: "1px solid #1a2540", color: "#8892a4", cursor: "pointer", fontSize: 11 }} 
@@ -2112,7 +2230,9 @@ export default function WazuhSOC() {
               </div>
             ))}
             <div style={{ background: "rgba(48,209,88,0.08)", border: "1px solid rgba(48,209,88,0.2)", borderRadius: 8, padding: 12, marginBottom: 16 }}>
-              <div style={{ fontSize: 11, color: "#30d158" }}>ℹ️ Demo Mode Active</div>
+              <div style={{ fontSize: 11, color: "#30d158", display: "flex", alignItems: "center", gap: 6 }}>
+                <InformationCircleIcon style={{ width: 14, height: 14 }} /> Demo Mode Active
+              </div>
               <div style={{ fontSize: 11, color: "#8892a4", marginTop: 4, lineHeight: 1.6 }}>
                 Currently using simulated data. Connect to a real Wazuh API instance to receive live security alerts. Alerts auto-refresh every 4 seconds in demo mode.
               </div>
@@ -2134,7 +2254,9 @@ export default function WazuhSOC() {
           <div style={{ ...styles.modalBox, maxWidth: 800 }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
               <div style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>System Diagnostics Engine</div>
-              <button onClick={() => setShowDebug(false)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 20, cursor: "pointer" }}>✕</button>
+              <button onClick={() => setShowDebug(false)} style={{ background: "transparent", border: "none", color: "#8892a4", cursor: "pointer", display: "flex", alignItems: "center" }}>
+                <XMarkIcon style={{ width: 20, height: 20 }} />
+              </button>
             </div>
             
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
@@ -2187,7 +2309,9 @@ export default function WazuhSOC() {
                    </div>
                    <div style={{ fontSize: 12, color: "#4a5568", marginTop: 4 }}>Created by System · Assigned to {activeTicket.assigned_to || "Unassigned"}</div>
                 </div>
-                <button onClick={() => setActiveTicket(null)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 20, cursor: "pointer" }}>✕</button>
+                <button onClick={() => setActiveTicket(null)} style={{ background: "transparent", border: "none", color: "#8892a4", cursor: "pointer", display: "flex", alignItems: "center" }}>
+                  <XMarkIcon style={{ width: 20, height: 20 }} />
+                </button>
              </div>
 
              <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 32, flex: 1, overflow: "hidden" }}>
@@ -2308,7 +2432,9 @@ export default function WazuhSOC() {
           <div style={{ ...styles.modalBox, maxWidth: 500 }} onClick={e => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 20 }}>
               <div style={{ fontSize: 18, fontWeight: 700, color: "#fff" }}>Raise Manual Incident</div>
-              <button onClick={() => setShowManualTicket(false)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 20, cursor: "pointer" }}>✕</button>
+              <button onClick={() => setShowManualTicket(false)} style={{ background: "transparent", border: "none", color: "#8892a4", fontSize: 20, cursor: "pointer", display: "flex", alignItems: "center" }}>
+                <XMarkIcon style={{ width: 24, height: 24 }} />
+              </button>
             </div>
             
             <form onSubmit={async (e) => {
